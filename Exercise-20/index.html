@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 20 - CSS Tables, Display, Max-width</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #3498db; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #ddd; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        .box { padding: 20px; background: #3498db; color: white; margin: 5px; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 20: CSS Tables, Display, Max-width</h1>
+    
+    <h2>1. CSS Table</h2>
+    <table>
+        <tr>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Age</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td>Doe</td>
+            <td>25</td>
+        </tr>
+        <tr>
+            <td>Mary</td>
+            <td>Moe</td>
+            <td>30</td>
+        </tr>
+        <tr>
+            <td>July</td>
+            <td>Dooley</td>
+            <td>35</td>
+        </tr>
+    </table>
+    
+    <h2>2. Table with collapsed borders</h2>
+    <table style="border-collapse: collapse;">
+        <tr>
+            <th style="border: 1px solid black;">Name</th>
+            <th style="border: 1px solid black;">Score</th>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;">Alice</td>
+            <td style="border: 1px solid black;">95</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;">Bob</td>
+            <td style="border: 1px solid black;">88</td>
+        </tr>
+    </table>
+    
+    <h2>3. Display Property</h2>
+    <div class="demo">
+        <h3>display: inline</h3>
+        <div class="box" style="display: inline;">Box 1</div>
+        <div class="box" style="display: inline;">Box 2</div>
+        <div class="box" style="display: inline;">Box 3</div>
+    </div>
+    
+    <div class="demo">
+        <h3>display: block</h3>
+        <span class="box" style="display: block; width: 200px;">Span 1</span>
+        <span class="box" style="display: block; width: 200px;">Span 2</span>
+    </div>
+    
+    <div class="demo">
+        <h3>display: inline-block</h3>
+        <div class="box" style="display: inline-block; width: 150px; text-align: center;">Box 1</div>
+        <div class="box" style="display: inline-block; width: 150px; text-align: center;">Box 2</div>
+        <div class="box" style="display: inline-block; width: 150px; text-align: center;">Box 3</div>
+    </div>
+    
+    <h2>4. Max-width</h2>
+    <div class="demo" style="max-width: 300px; background: #f0f0f0; padding: 20px;">
+        This div has max-width: 300px. Resize the browser to see the effect.
+    </div>
+    
+    <h2>5. Hide Element</h2>
+    <p style="display: none;">This paragraph is hidden (display: none)</p>
+    <p style="visibility: hidden;">This paragraph is hidden (visibility: hidden)</p>
+    <p>The second p above is hidden but still takes space</p>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

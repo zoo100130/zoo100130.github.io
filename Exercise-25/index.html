@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 25 - CSS Flexbox</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        .flex-container { display: flex; background: #eee; padding: 10px; margin: 10px 0; }
+        .flex-item { background: #3498db; color: white; padding: 20px; margin: 5px; }
+        
+        .flex-direction { flex-direction: row; }
+        .flex-direction-row-reverse { flex-direction: row-reverse; }
+        .flex-direction-column { flex-direction: column; height: 200px; }
+        
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-wrap .flex-item { width: 100px; }
+        
+        .justify-center { justify-content: center; }
+        .justify-space-between { justify-content: space-between; }
+        .justify-space-around { justify-content: space-around; }
+        .justify-flex-end { justify-content: flex-end; }
+        
+        .align-items-center { align-items: center; height: 150px; }
+        .align-items-flex-end { align-items: flex-end; height: 150px; }
+        .align-items-stretch { height: 150px; }
+        .align-items-stretch .flex-item { height: auto; }
+        
+        .align-content-space-between { flex-wrap: wrap; height: 200px; align-content: space-between; }
+        .align-content-space-between .flex-item { width: 100px; }
+        
+        .flex-grow .flex-item:nth-child(1) { flex-grow: 1; }
+        .flex-grow .flex-item:nth-child(2) { flex-grow: 2; }
+        .flex-grow .flex-item:nth-child(3) { flex-grow: 1; }
+        
+        .flex-shrink .flex-item { width: 150px; }
+        .flex-shrink .flex-item:nth-child(2) { flex-shrink: 0; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 25: CSS Flexbox</h1>
+    
+    <h2>1. Basic Flexbox</h2>
+    <div class="demo flex-container">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+    </div>
+    
+    <h2>2. flex-direction</h2>
+    <div class="demo">
+        <p>row (default):</p>
+        <div class="flex-container flex-direction">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+        <p>row-reverse:</p>
+        <div class="flex-container flex-direction-row-reverse">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+        <p>column:</p>
+        <div class="flex-container flex-direction-column">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+        </div>
+    </div>
+    
+    <h2>3. flex-wrap</h2>
+    <div class="demo flex-container flex-wrap">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+        <div class="flex-item">4</div>
+        <div class="flex-item">5</div>
+        <div class="flex-item">6</div>
+    </div>
+    
+    <h2>4. justify-content</h2>
+    <div class="demo flex-container justify-center">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+    </div>
+    <div class="demo flex-container justify-space-between">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+    </div>
+    
+    <h2>5. align-items</h2>
+    <div class="demo flex-container align-items-center">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+    </div>
+    
+    <h2>6. flex-grow</h2>
+    <div class="demo flex-container flex-grow">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+    </div>
+    
+    <h2>7. Perfect Centering</h2>
+    <div class="demo flex-container" style="height: 200px; justify-content: center; align-items: center;">
+        <div class="flex-item" style="width: 100px; text-align: center;">Perfectly Centered</div>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 35 - JavaScript Object Accessors</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 35: Object Accessors, Constructors, Prototypes</h1>
+    
+    <h2>1. Getters and Setters (Accessors)</h2>
+    <div class="demo">
+        <div class="code">const person = {
+    firstName: "John",
+    lastName: "Doe",
+    get fullName() {
+        return this.firstName + " " + this.lastName;
+    },
+    set fullName(name) {
+        const parts = name.split(" ");
+        this.firstName = parts[0];
+        this.lastName = parts[1];
+    }
+};
+
+console.log(person.fullName); // "John Doe"
+person.fullName = "Jane Smith";
+console.log(person.firstName); // "Jane"</div>
+        <button onclick="accessorDemo()">Run Demo</button>
+        <p id="accessor-result"></p>
+    </div>
+    
+    <h2>2. Why Use Getters/Setters?</h2>
+    <div class="demo">
+        <div class="code">// 1. Simpler syntax
+const temperature = {
+    celsius: 25,
+    get fahrenheit() {
+        return (this.celsius * 9/5) + 32;
+    },
+    set fahrenheit(value) {
+        this.celsius = (value - 32) * 5/9;
+    }
+};
+
+console.log(temperature.fahrenheit); // 77
+temperature.fahrenheit = 86;
+console.log(temperature.celsius); // 30
+
+// 2. Data validation
+const user = {
+    _age: 0,
+    get age() {
+        return this._age;
+    },
+    set age(value) {
+        if (value > 0 && value < 150) {
+            this._age = value;
+        } else {
+            console.log("Invalid age");
+        }
+    }
+};</div>
+        <button onclick="getterSetterDemo()">Run Demo</button>
+        <p id="getset-result"></p>
+    </div>
+    
+    <h2>3. Object Constructors</h2>
+    <div class="demo">
+        <div class="code">// Constructor function
+function Car(brand, model, year) {
+    this.brand = brand;
+    this.model = model;
+    this.year = year;
+    this.getAge = function() {
+        return new Date().getFullYear() - this.year;
+    };
+}
+
+const car1 = new Car("Toyota", "Camry", 2020);
+const car2 = new Car("Honda", "Civic", 2022);
+
+console.log(car1.brand); // "Toyota"
+console.log(car1.getAge()); // Years since 2020</div>
+        <button onclick="constructorDemo()">Run Demo</button>
+        <p id="constructor-result"></p>
+    </div>
+    
+    <h2>4. Prototype Inheritance</h2>
+    <div class="demo">
+        <div class="code">// Parent constructor
+function Animal(name) {
+    this.name = name;
+}
+Animal.prototype.getName = function() {
+    return this.name;
+};
+
+// Child constructor
+function Dog(name, breed) {
+    Animal.call(this, name);
+    this.breed = breed;
+}
+
+// Link prototypes
+Dog.prototype = Object.create(Animal.prototype);
+Dog.prototype.constructor = Dog;
+
+Dog.prototype.bark = function() {
+    return "Woof!";
+};
+
+const myDog = new Dog("Buddy", "Golden Retriever");
+console.log(myDog.getName()); // "Buddy"
+console.log(myDog.bark()); // "Woof!"</div>
+        <button onclick="prototypeInheritDemo()">Run Demo</button>
+        <p id="inherit-result"></p>
+    </div>
+    
+    <script>
+        function accessorDemo() {
+            const person = {
+                firstName: "John",
+                lastName: "Doe",
+                get fullName() {
+                    return this.firstName + " " + this.lastName;
+                },
+                set fullName(name) {
+                    const parts = name.split(" ");
+                    this.firstName = parts[0];
+                    this.lastName = parts[1];
+                }
+            };
+            let result = "";
+            result += "Initial fullName: " + person.fullName + "<br>";
+            person.fullName = "Jane Smith";
+            result += "After setting fullName to 'Jane Smith':<br>";
+            result += "firstName: " + person.firstName + "<br>";
+            result += "lastName: " + person.lastName;
+            document.getElementById("accessor-result").innerHTML = result;
+        }
+        
+        function getterSetterDemo() {
+            const temperature = {
+                celsius: 25,
+                get fahrenheit() {
+                    return (this.celsius * 9/5) + 32;
+                },
+                set fahrenheit(value) {
+                    this.celsius = (value - 32) * 5/9;
+                }
+            };
+            let result = "";
+            result += "Celsius: " + temperature.celsius + "°C<br>";
+            result += "Fahrenheit: " + temperature.fahrenheit + "°F<br>";
+            temperature.fahrenheit = 86;
+            result += "After setting Fahrenheit to 86:<br>";
+            result += "Celsius: " + temperature.celsius + "°C";
+            document.getElementById("getset-result").innerHTML = result;
+        }
+        
+        function constructorDemo() {
+            function Car(brand, model, year) {
+                this.brand = brand;
+                this.model = model;
+                this.year = year;
+                this.getAge = function() {
+                    return new Date().getFullYear() - this.year;
+                };
+            }
+            const car = new Car("Toyota", "Camry", 2020);
+            let result = "";
+            result += "Brand: " + car.brand + "<br>";
+            result += "Model: " + car.model + "<br>";
+            result += "Year: " + car.year + "<br>";
+            result += "Age: " + car.getAge() + " years";
+            document.getElementById("constructor-result").innerHTML = result;
+        }
+        
+        function prototypeInheritDemo() {
+            function Animal(name) {
+                this.name = name;
+            }
+            Animal.prototype.getName = function() {
+                return this.name;
+            };
+            
+            function Dog(name, breed) {
+                Animal.call(this, name);
+                this.breed = breed;
+            }
+            Dog.prototype = Object.create(Animal.prototype);
+            Dog.prototype.constructor = Dog;
+            Dog.prototype.bark = function() {
+                return "Woof!";
+            };
+            
+            const myDog = new Dog("Buddy", "Golden Retriever");
+            let result = "";
+            result += "Name: " + myDog.getName() + "<br>";
+            result += "Breed: " + myDog.breed + "<br>";
+            result += "Bark: " + myDog.bark() + "<br>";
+            result += "instanceof Animal: " + (myDog instanceof Animal);
+            document.getElementById("inherit-result").innerHTML = result;
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

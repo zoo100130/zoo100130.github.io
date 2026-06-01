@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 28 - CSS Rounded Corners, Gradients, Shadows</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        .box { width: 150px; height: 80px; background: #3498db; margin: 20px; display: inline-block; }
+        
+        .rounded { border-radius: 10px; }
+        .rounded-circle { border-radius: 50%; width: 100px; height: 100px; }
+        .rounded-custom { border-radius: 5px 20px 10px 30px; }
+        
+        .gradient-linear { background: linear-gradient(red, yellow); }
+        .gradient-linear-right { background: linear-gradient(to right, red, yellow, green); }
+        .gradient-linear-diagonal { background: linear-gradient(to bottom right, red, yellow); }
+        .gradient-linear-angle { background: linear-gradient(45deg, red, yellow); }
+        
+        .gradient-radial { background: radial-gradient(red, yellow, green); }
+        .gradient-radial-circle { background: radial-gradient(circle, red, yellow, green); }
+        
+        .shadow { box-shadow: 5px 10px 15px rgba(0,0,0,0.3); }
+        .shadow-inset { box-shadow: inset 5px 5px 10px rgba(0,0,0,0.3); }
+        
+        .multiple-shadows { box-shadow: 0 0 10px #3498db, 0 0 20px #2ecc71, 0 0 30px #e74c3c; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 28: CSS Rounded Corners, Gradients, Shadows</h1>
+    
+    <h2>1. Border Radius</h2>
+    <div class="demo">
+        <div class="box rounded">10px radius</div>
+        <div class="box rounded-circle">Circle</div>
+        <div class="box rounded-custom">Custom</div>
+    </div>
+    
+    <h2>2. Linear Gradient</h2>
+    <div class="demo">
+        <div class="box gradient-linear">Top to Bottom</div>
+        <div class="box gradient-linear-right">Left to Right</div>
+        <div class="box gradient-linear-diagonal">Diagonal</div>
+        <div class="box gradient-linear-angle">45 degree</div>
+    </div>
+    
+    <h2>3. Radial Gradient</h2>
+    <div class="demo">
+        <div class="box gradient-radial">Radial Default</div>
+        <div class="box gradient-radial-circle">Radial Circle</div>
+    </div>
+    
+    <h2>4. Box Shadow</h2>
+    <div class="demo">
+        <div class="box shadow">Shadow Box</div>
+        <div class="box shadow-inset">Inset Shadow</div>
+        <div class="box multiple-shadows">Multiple Shadows</div>
+    </div>
+    
+    <h2>5. Using Multiple Values</h2>
+    <div class="demo">
+        <div style="width: 200px; height: 100px; background: linear-gradient(to right, #3498db, #2ecc71); border-radius: 20px; box-shadow: 10px 10px 20px rgba(0,0,0,0.3); margin: 10px;"></div>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

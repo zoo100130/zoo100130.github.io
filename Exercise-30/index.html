@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 30 - JavaScript Data Types, Events, RegExp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2980b9; }
+        input { padding: 10px; margin: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 30: JavaScript Data Types, Events, RegExp, Errors</h1>
+    
+    <h2>1. JavaScript Data Types</h2>
+    <div class="demo">
+        <div class="code">// String
+let name = "John";
+
+// Number
+let age = 25;
+let price = 19.99;
+
+// Boolean
+let isStudent = true;
+
+// Array
+let fruits = ["Apple", "Banana", "Orange"];
+
+// Object
+let person = {firstName: "John", lastName: "Doe"};
+
+// Undefined
+let x;
+
+// Null
+let y = null;
+
+// typeof
+console.log(typeof name);     // "string"
+console.log(typeof age);      // "number"
+console.log(typeof isStudent); // "boolean"
+console.log(typeof fruits);    // "object"
+console.log(typeof x);        // "undefined"
+console.log(typeof y);        // "object"</div>
+    </div>
+    
+    <h2>2. JavaScript Events</h2>
+    <div class="demo">
+        <button onclick="document.getElementById('event-demo').innerHTML = 'Button Clicked!'">
+            Click Me (onclick)
+        </button>
+        <span id="event-demo" style="margin-left: 20px;"></span>
+    </div>
+    
+    <div class="demo">
+        <input type="text" onfocus="this.style.background = 'yellow';" onblur="this.style.background = 'white';" placeholder="Focus here">
+        <span>Focus and blur events</span>
+    </div>
+    
+    <div class="demo">
+        <input type="text" onkeyup="document.getElementById('key-demo').innerHTML = this.value;" placeholder="Type something">
+        <span id="key-demo"></span>
+    </div>
+    
+    <div class="demo">
+        <select onchange="document.getElementById('select-demo').innerHTML = 'Selected: ' + this.value;">
+            <option value="Option 1">Option 1</option>
+            <option value="Option 2">Option 2</option>
+            <option value="Option 3">Option 3</option>
+        </select>
+        <span id="select-demo"></span>
+    </div>
+    
+    <h2>3. JavaScript RegExp</h2>
+    <div class="demo">
+        <input type="text" id="email-input" placeholder="Enter email">
+        <button onclick="validateEmail()">Validate</button>
+        <p id="email-result"></p>
+        <div class="code">// Email validation regex
+let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let email = "test@example.com";
+console.log(pattern.test(email)); // true</div>
+    </div>
+    
+    <h2>4. JavaScript Errors</h2>
+    <div class="demo">
+        <button onclick="tryCatchDemo()">Try-Catch Demo</button>
+        <p id="error-result"></p>
+        <div class="code">try {
+    // Code that may throw an error
+    let result = 10 / 0; // No error
+    throw new Error("Custom error message");
+} catch (error) {
+    console.log("Error: " + error.message);
+} finally {
+    console.log("This always executes");
+}</div>
+    </div>
+    
+    <h2>5. Try-Catch-Finally</h2>
+    <div class="demo">
+        <button onclick="handleError()">Test Error Handling</button>
+        <p id="trycatch-result"></p>
+    </div>
+    
+    <script>
+        function validateEmail() {
+            let email = document.getElementById('email-input').value;
+            let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let result = document.getElementById('email-result');
+            if (pattern.test(email)) {
+                result.innerHTML = "✓ Valid email";
+                result.style.color = "green";
+            } else {
+                result.innerHTML = "✗ Invalid email";
+                result.style.color = "red";
+            }
+        }
+        
+        function tryCatchDemo() {
+            let result = document.getElementById('error-result');
+            try {
+                let num = 10;
+                if (num > 5) {
+                    throw new Error("Number is too large!");
+                }
+                result.innerHTML = "No error";
+            } catch (error) {
+                result.innerHTML = "Error caught: " + error.message;
+                result.style.color = "red";
+            } finally {
+                result.innerHTML += " (Finally always runs)";
+            }
+        }
+        
+        function handleError() {
+            let result = document.getElementById('trycatch-result');
+            try {
+                // Simulate an error
+                eval("alert('Hello'"); // Missing closing bracket
+            } catch (error) {
+                result.innerHTML = "Error: " + error.message;
+                result.style.color = "red";
+            }
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

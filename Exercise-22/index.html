@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 22 - CSS Website Layout, Units, Specificity</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; padding: 20px; margin: 0; }
+        h2 { color: #2980b9; margin-top: 30px; padding: 0 20px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 20px; }
+        .back-link { display: inline-block; margin: 20px; color: #3498db; text-decoration: none; }
+        
+        /* Simple Layout */
+        .header { background: #3498db; color: white; padding: 20px; text-align: center; }
+        .nav { background: #333; color: white; padding: 10px; }
+        .nav a { color: white; text-decoration: none; margin: 0 15px; }
+        .content { overflow: auto; }
+        .sidebar { float: left; width: 25%; background: #f0f0f0; padding: 20px; min-height: 200px; }
+        .main { float: left; width: 75%; padding: 20px; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; }
+        
+        /* Units Demo */
+        .px-demo { width: 200px; background: #3498db; padding: 10px; color: white; }
+        .percent-demo { width: 50%; background: #2ecc71; padding: 10px; color: white; }
+        .em-demo { font-size: 2em; background: #e74c3c; padding: 10px; color: white; }
+        .rem-demo { font-size: 2rem; background: #9b59b6; padding: 10px; color: white; }
+        .vw-demo { width: 50vw; background: #f39c12; padding: 10px; color: white; }
+        .vh-demo { height: 20vh; background: #1abc9c; padding: 10px; color: white; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 22: CSS Website Layout, Units, Specificity</h1>
+    
+    <h2>1. Simple Website Layout</h2>
+    <div class="header"><h3>Header</h3></div>
+    <div class="nav">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </div>
+    <div class="content">
+        <div class="sidebar">
+            <h3>Sidebar</h3>
+            <p>Links...</p>
+            <p>Categories...</p>
+        </div>
+        <div class="main">
+            <h3>Main Content</h3>
+            <p>This is the main content area where the primary information is displayed.</p>
+        </div>
+    </div>
+    <div class="footer">Footer - Copyright 2024</div>
+    
+    <h2>2. CSS Units</h2>
+    <div class="demo">
+        <h3>px (pixels)</h3>
+        <div class="px-demo">200px width</div>
+        
+        <h3>% (percentage)</h3>
+        <div class="percent-demo">50% width</div>
+        
+        <h3>em (relative to font-size)</h3>
+        <div class="em-demo">2em (relative to parent)</div>
+        
+        <h3>rem (relative to root font-size)</h3>
+        <div class="rem-demo">2rem (relative to root)</div>
+        
+        <h3>vw (viewport width)</h3>
+        <div class="vw-demo">50vw (50% of viewport width)</div>
+        
+        <h3>vh (viewport height)</h3>
+        <div class="vh-demo">20vh (20% of viewport height)</div>
+    </div>
+    
+    <h2>3. CSS Specificity</h2>
+    <div class="demo">
+        <p style="color: red;">Inline style (highest priority)</p>
+        <p id="demo-id" style="color: blue;">ID selector</p>
+        <p class="demo-class" style="padding: 10px; background: #f0f0f0;">Class selector</p>
+        
+        <style>
+            #demo-id { color: green; }
+            .demo-class { color: purple; }
+            p { color: orange; }
+        </style>
+        
+        <p><strong>Specificity order:</strong> Inline > ID > Class > Element</p>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

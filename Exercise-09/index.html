@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 09 - HTML JavaScript & Responsive</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 09: HTML JavaScript & Responsive</h1>
+    
+    <h2>1. JavaScript in HTML</h2>
+    <div class="demo">
+        <button onclick="document.getElementById('demo1').innerHTML = Date()">Click to show date</button>
+        <p id="demo1"></p>
+    </div>
+    
+    <h2>2. JavaScript with Functions</h2>
+    <div class="demo">
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeColor()">Change Color</button>
+        <p id="demo2">This text can be changed by JavaScript</p>
+    </div>
+    
+    <h2>3. JavaScript with noscript</h2>
+    <div class="demo">
+        <p id="demo3"></p>
+        <noscript>
+            <p>Sorry, your browser does not support JavaScript!</p>
+        </noscript>
+    </div>
+    
+    <h2>4. Responsive Meta Tag</h2>
+    <div class="demo">
+        <p>The viewport meta tag makes the page responsive:</p>
+        <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>
+    </div>
+    
+    <h2>5. Responsive Images</h2>
+    <div class="demo">
+        <img src="https://via.placeholder.com/800x200" alt="Responsive" style="max-width: 100%; height: auto;">
+        <p><em>Image scales with container width</em></p>
+    </div>
+    
+    <h2>6. Responsive Text</h2>
+    <div class="demo">
+        <p style="font-size: 16px;">Base: 16px</p>
+        <p style="font-size: 2vw;">Responsive: 2vw</p>
+        <p><em>Text size changes with viewport width</em></p>
+    </div>
+    
+    <script>
+        function changeText() {
+            document.getElementById('demo2').innerHTML = "Text changed by JavaScript!";
+        }
+        
+        function changeColor() {
+            document.getElementById('demo2').style.color = "red";
+            document.getElementById('demo2').style.fontSize = "20px";
+        }
+        
+        document.getElementById('demo3').innerHTML = "JavaScript is enabled!";
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

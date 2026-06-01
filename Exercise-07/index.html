@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 07 - HTML Tables & Lists</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        table, th, td { border: 1px solid #333; border-collapse: collapse; padding: 8px; }
+        th { background: #3498db; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 07: HTML Tables & Lists</h1>
+    
+    <h2>1. Basic Table</h2>
+    <div class="demo">
+        <table>
+            <tr>
+                <th>Firstname</th>
+                <th>Lastname</th>
+                <th>Age</th>
+            </tr>
+            <tr>
+                <td>John</td>
+                <td>Doe</td>
+                <td>25</td>
+            </tr>
+            <tr>
+                <td>Jane</td>
+                <td>Smith</td>
+                <td>30</td>
+            </tr>
+        </table>
+    </div>
+    
+    <h2>2. Table with Caption & Colgroup</h2>
+    <div class="demo">
+        <table>
+            <caption>Student Grades</caption>
+            <colgroup>
+                <col span="2" style="background: #e0e0e0;">
+                <col style="background: #f0f0f0;">
+            </colgroup>
+            <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Score</th>
+            </tr>
+            <tr>
+                <td>John</td>
+                <td>Math</td>
+                <td>95</td>
+            </tr>
+        </table>
+    </div>
+    
+    <h2>3. Unordered Lists</h2>
+    <div class="demo">
+        <ul style="list-style-type: disc;">
+            <li>Disc style</li>
+            <li>Item 2</li>
+        </ul>
+        <ul style="list-style-type: circle;">
+            <li>Circle style</li>
+            <li>Item 2</li>
+        </ul>
+        <ul style="list-style-type: square;">
+            <li>Square style</li>
+            <li>Item 2</li>
+        </ul>
+        <ul style="list-style-type: none;">
+            <li>None style</li>
+            <li>Item 2</li>
+        </ul>
+    </div>
+    
+    <h2>4. Ordered Lists</h2>
+    <div class="demo">
+        <ol>
+            <li>Number (default)</li>
+            <li>Item 2</li>
+        </ol>
+        <ol type="A">
+            <li>Uppercase Letters</li>
+            <li>Item 2</li>
+        </ol>
+        <ol type="a">
+            <li>Lowercase Letters</li>
+            <li>Item 2</li>
+        </ol>
+        <ol type="I">
+            <li>Uppercase Roman</li>
+            <li>Item 2</li>
+        </ol>
+        <ol type="i">
+            <li>Lowercase Roman</li>
+            <li>Item 2</li>
+        </ol>
+    </div>
+    
+    <h2>5. Description Lists</h2>
+    <div class="demo">
+        <dl>
+            <dt>HTML</dt>
+            <dd>- HyperText Markup Language</dd>
+            <dt>CSS</dt>
+            <dd>- Cascading Style Sheets</dd>
+            <dt>JavaScript</dt>
+            <dd>- Programming language for web</dd>
+        </dl>
+    </div>
+    
+    <h2>6. Nested Lists</h2>
+    <div class="demo">
+        <ul>
+            <li>Fruits
+                <ul>
+                    <li>Apple</li>
+                    <li>Banana</li>
+                </ul>
+            </li>
+            <li>Vegetables
+                <ul>
+                    <li>Carrot</li>
+                    <li>Broccoli</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

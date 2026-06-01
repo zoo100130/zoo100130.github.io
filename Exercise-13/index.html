@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 13 - HTML Media (Video/Audio)</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        video, audio { margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 13: HTML Media (Video/Audio)</h1>
+    
+    <h2>1. HTML Video Element</h2>
+    <div class="demo">
+        <video width="400" controls poster="https://via.placeholder.com/400x225">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <h2>2. Video Properties</h2>
+    <div class="demo">
+        <p><strong>autoplay</strong> - Starts automatically</p>
+        <p><strong>controls</strong> - Shows play/pause buttons</p>
+        <p><strong>loop</strong> - Loops the video</p>
+        <p><strong>muted</strong> - Mutes the audio</p>
+        <p><strong>poster</strong> - Image shown before playback</p>
+    </div>
+    
+    <h2>3. HTML Audio Element</h2>
+    <div class="demo">
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    
+    <h2>4. YouTube Embed</h2>
+    <div class="demo">
+        <iframe width="400" height="225" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

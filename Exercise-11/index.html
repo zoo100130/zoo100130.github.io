@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 11 - HTML Forms</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        form { margin: 10px 0; }
+        label { display: inline-block; width: 120px; margin: 5px 0; }
+        input, select, textarea { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2980b9; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 11: HTML Forms & Form Elements</h1>
+    
+    <h2>1. Basic Form</h2>
+    <div class="demo">
+        <form action="#" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>2. Form with All Input Types</h2>
+    <div class="demo">
+        <form>
+            <label>Text:</label><input type="text"><br>
+            <label>Password:</label><input type="password"><br>
+            <label>Email:</label><input type="email"><br>
+            <label>Number:</label><input type="number" min="1" max="100"><br>
+            <label>Date:</label><input type="date"><br>
+            <label>Time:</label><input type="time"><br>
+            <label>Color:</label><input type="color"><br>
+            <label>Range:</label><input type="range" min="0" max="100"><br>
+            <label>Tel:</label><input type="tel"><br>
+            <label>URL:</label><input type="url"><br>
+            <label>Search:</label><input type="search"><br>
+            <label>Hidden:</label><input type="hidden" value="secret"><br>
+            <button type="reset">Reset</button>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>3. Checkbox & Radio</h2>
+    <div class="demo">
+        <form>
+            <p>Gender:</p>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+            
+            <p>Hobbies:</p>
+            <input type="checkbox" id="reading" name="hobbies" value="reading">
+            <label for="reading">Reading</label>
+            <input type="checkbox" id="coding" name="hobbies" value="coding">
+            <label for="coding">Coding</label>
+            <input type="checkbox" id="gaming" name="hobbies" value="gaming">
+            <label for="gaming">Gaming</label>
+        </form>
+    </div>
+    
+    <h2>4. Select & Option</h2>
+    <div class="demo">
+        <form>
+            <label>Country:</label>
+            <select name="country">
+                <option value="">Select a country</option>
+                <option value="tw">Taiwan</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="jp">Japan</option>
+                <option value="kr">South Korea</option>
+            </select><br>
+            
+            <label>Multiple Select:</label>
+            <select name="languages" multiple size="4">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="js">JavaScript</option>
+                <option value="py">Python</option>
+                <option value="java">Java</option>
+            </select>
+        </form>
+    </div>
+    
+    <h2>5. Textarea</h2>
+    <div class="demo">
+        <form>
+            <label>Comments:</label><br>
+            <textarea name="comments" rows="5" cols="50" placeholder="Enter your comments here..."></textarea>
+        </form>
+    </div>
+    
+    <h2>6. Button Types</h2>
+    <div class="demo">
+        <button type="button" onclick="alert('Button clicked!')">Button</button>
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+    </div>
+    
+    <h2>7. Form Attributes</h2>
+    <div class="demo">
+        <form action="#" method="post" autocomplete="on" novalidate>
+            <label>Autocomplete On:</label><input type="text" name="field1"><br>
+            <label>Novalidate:</label><input type="email"><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 24 - CSS Transforms & Transitions</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        .box { width: 100px; height: 100px; background: #3498db; margin: 20px; display: inline-block; }
+        
+        /* Transforms */
+        .translate:hover { transform: translate(50px, 20px); }
+        .rotate:hover { transform: rotate(45deg); }
+        .scale:hover { transform: scale(1.5); }
+        .skew:hover { transform: skew(20deg, 10deg); }
+        .matrix:hover { transform: matrix(1, 0.5, 0, 1, 0, 0); }
+        
+        /* 3D Transforms */
+        .rotate3d:hover { transform: rotateX(180deg); }
+        .rotate3dy:hover { transform: rotateY(180deg); }
+        
+        /* Transitions */
+        .transition { transition: all 0.5s ease; }
+        .transition:hover { background: #e74c3c; width: 200px; }
+        
+        /* Animation */
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(200px); }
+            100% { transform: translateX(0); }
+        }
+        .animation { animation: slide 2s infinite; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 24: CSS Transforms & Transitions</h1>
+    
+    <h2>1. 2D Transforms</h2>
+    <div class="demo">
+        <div class="box translate">translate()</div>
+        <div class="box rotate">rotate()</div>
+        <div class="box scale">scale()</div>
+        <div class="box skew">skew()</div>
+        <p><em>Hover over boxes to see transforms</em></p>
+    </div>
+    
+    <h2>2. 3D Transforms</h2>
+    <div class="demo">
+        <div class="box rotate3d" style="transition: transform 0.5s;">rotateX()</div>
+        <div class="box rotate3dy" style="transition: transform 0.5s;">rotateY()</div>
+    </div>
+    
+    <h2>3. Transitions</h2>
+    <div class="demo">
+        <div class="box transition"></div>
+        <p><em>Hover to see transition effect</em></p>
+    </div>
+    
+    <h2>4. Transition Properties</h2>
+    <div class="demo">
+        <div class="box" style="transition-property: width, background; transition-duration: 1s; transition-timing-function: linear;" 
+             onmouseover="this.style.width='200px'; this.style.background='#e74c3c';" 
+             onmouseout="this.style.width='100px'; this.style.background='#3498db';"></div>
+        <p><em>Linear timing function</em></p>
+    </div>
+    
+    <h2>5. Animation</h2>
+    <div class="demo">
+        <div class="box animation"></div>
+        <p><em>Running animation</em></p>
+    </div>
+    
+    <h2>6. Animation Properties</h2>
+    <div class="demo">
+        <style>
+            @keyframes colorChange {
+                0% { background: #3498db; }
+                25% { background: #2ecc71; }
+                50% { background: #e74c3c; }
+                75% { background: #9b59b6; }
+                100% { background: #3498db; }
+            }
+            .color-animation {
+                animation: colorChange 3s infinite;
+            }
+        </style>
+        <div class="box color-animation"></div>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 17 - CSS Margins, Padding, Box Model</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { background: #f0f0f0; margin: 10px 0; }
+        .box { background: #3498db; color: white; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 17: CSS Margins, Padding, Height, Width, Box Model</h1>
+    
+    <h2>1. CSS Margin</h2>
+    <div class="demo" style="border: 1px dashed #999;">
+        <div class="box" style="margin: 50px; padding: 20px;">
+            margin: 50px (all sides)
+        </div>
+    </div>
+    
+    <div class="demo" style="border: 1px dashed #999;">
+        <div class="box" style="margin-top: 20px; margin-right: 50px; margin-bottom: 20px; margin-left: 50px; padding: 20px;">
+            margin: 20px 50px 20px 50px (top right bottom left)
+        </div>
+    </div>
+    
+    <h2>2. CSS Padding</h2>
+    <div class="box" style="padding: 30px; margin: 20px;">
+        padding: 30px
+    </div>
+    
+    <div class="box" style="padding: 20px 50px; margin: 20px;">
+        padding: 20px 50px (top/bottom left/right)
+    </div>
+    
+    <h2>3. CSS Box Model</h2>
+    <div style="width: 300px; border: 10px solid green; padding: 20px; margin: 20px; background: #f9f9f9;">
+        <div style="border: 5px solid blue; padding: 10px; background: lightblue;">
+            <div style="border: 3px solid red; padding: 10px; background: white;">
+                Content (innermost)
+            </div>
+        </div>
+    </div>
+    
+    <h2>4. CSS Width & Height</h2>
+    <div class="box" style="width: 200px; height: 100px; padding: 20px; margin: 10px;">
+        width: 200px; height: 100px;
+    </div>
+    
+    <div class="box" style="max-width: 300px; padding: 20px; margin: 10px;">
+        max-width: 300px (responsive)
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

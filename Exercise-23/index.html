@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 23 - CSS Combinators & Pseudo-class</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        /* Combinators */
+        .descendant p { background: #3498db; color: white; padding: 10px; }
+        .child > p { background: #2ecc71; color: white; padding: 10px; }
+        .adjacent + p { background: #e74c3c; color: white; padding: 10px; }
+        .sibling ~ p { background: #9b59b6; color: white; padding: 10px; }
+        
+        /* Pseudo-classes */
+        .pseudo-link a:link { color: red; }
+        .pseudo-link a:visited { color: green; }
+        .pseudo-link a:hover { color: orange; font-size: 120%; }
+        .pseudo-link a:active { color: blue; }
+        
+        .pseudo-input input:focus { background: yellow; border: 2px solid red; }
+        
+        .first-child p:first-child { background: #3498db; color: white; }
+        .first-child p:last-child { background: #2ecc71; color: white; }
+        .first-child p:nth-child(2) { background: #e74c3c; color: white; }
+        
+        .first-line p::first-line { color: red; font-size: 120%; }
+        .first-letter p::first-letter { color: blue; font-size: 200%; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 23: CSS Combinators & Pseudo-class</h1>
+    
+    <h2>1. Descendant Selector (space)</h2>
+    <div class="demo descendant">
+        <p>Paragraph 1 (descendant of div)</p>
+        <div><p>Paragraph 2 (nested descendant)</p></div>
+        <p>Paragraph 3 (descendant)</p>
+    </div>
+    
+    <h2>2. Child Selector (>)</h2>
+    <div class="demo child">
+        <p>Paragraph 1 (direct child)</p>
+        <div><p>Paragraph 2 (not direct child)</p></div>
+        <p>Paragraph 3 (direct child)</p>
+    </div>
+    
+    <h2>3. Adjacent Sibling (+)</h2>
+    <div class="demo">
+        <p>First paragraph</p>
+        <p class="adjacent">Second paragraph (affected)</p>
+        <p>Third paragraph</p>
+    </div>
+    
+    <h2>4. General Sibling (~)</h2>
+    <div class="demo sibling">
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+        <span>Not a paragraph</span>
+        <p>Paragraph 3</p>
+    </div>
+    
+    <h2>5. Link Pseudo-classes</h2>
+    <div class="demo pseudo-link">
+        <p><a href="#">Link that changes on hover</a></p>
+        <p><a href="#visited">Visited link style</a></p>
+    </div>
+    
+    <h2>6. Input Focus</h2>
+    <div class="demo pseudo-input">
+        <label>Click on input:</label>
+        <input type="text" placeholder="Type here...">
+    </div>
+    
+    <h2>7. :first-child, :last-child, :nth-child</h2>
+    <div class="demo first-child">
+        <p>First child</p>
+        <p>Second child</p>
+        <p>Third child</p>
+        <p>Last child</p>
+    </div>
+    
+    <h2>8. ::before and ::after</h2>
+    <div class="demo">
+        <p class="before-after">Text with content added</p>
+        <style>
+            .before-after::before { content: "★ "; color: gold; }
+            .before-after::after { content: " ★"; color: gold; }
+        </style>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

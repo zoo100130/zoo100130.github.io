@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 27 - Responsive Layout</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #56b9ee;
+            color: #1f2937;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 16px;
+            color: #083344;
+            font-weight: 700;
+        }
+        .label {
+            width: min(820px, calc(100% - 32px));
+            margin: 0 auto 10px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .page {
+            width: min(820px, calc(100% - 32px));
+            margin: 0 auto 40px;
+            padding: 14px;
+            border: 10px solid #ffffff;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+        header {
+            height: 120px;
+            background: #b8df45;
+            border-bottom: 8px solid #ffffff;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: #ffffff;
+        }
+        .feature {
+            min-height: 150px;
+            background: #12b8c2;
+        }
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .tile {
+            min-height: 74px;
+            background: #e5edf0;
+        }
+        @media (max-width: 480px) {
+            .label { text-align: left; padding-left: 20px; font-size: 18px; }
+            .page { width: min(330px, calc(100% - 24px)); }
+            header { height: 92px; }
+            .content { display: block; }
+            .feature { min-height: 74px; border-bottom: 6px solid #ffffff; }
+            .tiles { grid-template-columns: repeat(2, 1fr); }
+            .tile { min-height: 48px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">&larr; Back to home</a>
+    <div class="label">When width less than 480px, the layout stacks vertically.</div>
+    <main class="page" aria-label="responsive layout demo">
+        <header></header>
+        <section class="content">
+            <div class="feature"></div>
+            <div class="feature"></div>
+            <div class="feature"></div>
+        </section>
+        <section class="tiles">
+            <div class="tile"></div>
+            <div class="tile"></div>
+            <div class="tile"></div>
+            <div class="tile"></div>
+        </section>
+    </main>
+</body>
+</html>

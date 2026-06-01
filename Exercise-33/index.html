@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 33 - JavaScript Forms and LeetCode</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 920px; margin: 0 auto; padding: 24px; color: #1f2937; }
+        h1 { border-bottom: 3px solid #2563eb; padding-bottom: 12px; }
+        section { margin: 24px 0; padding: 18px; border: 1px solid #d8e0ea; background: #fff; }
+        label { display: block; margin: 12px 0 6px; font-weight: 700; }
+        input { width: min(420px, 100%); padding: 10px; border: 1px solid #cbd5e1; }
+        input:invalid { border-color: #dc2626; }
+        input:valid { border-color: #16a34a; }
+        button { margin-top: 12px; padding: 10px 16px; border: 0; background: #2563eb; color: white; cursor: pointer; }
+        pre { overflow-x: auto; padding: 16px; background: #111827; color: #e5e7eb; }
+        .result { margin-top: 14px; font-weight: 700; color: #0f766e; }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+    <a href="../index.html">&larr; Back to home</a>
+    <h1>Exercise 33: JavaScript Forms API and Concatenation of Array</h1>
+
+    <section>
+        <h2>Form Validation</h2>
+        <form id="profileForm">
+            <label for="name">Name</label>
+            <input id="name" required minlength="2" placeholder="John">
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="john@example.com">
+            <button type="submit">Submit</button>
+        </form>
+        <p class="result" id="formResult"></p>
+    </section>
+
+    <section>
+        <h2>LeetCode: Concatenation of Array</h2>
+        <pre><code>var getConcatenation = function(nums) {
+    return nums.concat(nums);
+};</code></pre>
+        <label for="numbers">Input array</label>
+        <input id="numbers" value="1,3,2,1">
+        <button type="button" onclick="runArrayDemo()">Run Solution</button>
+        <p class="result" id="arrayResult"></p>
+    </section>
+
+    <script>
+        document.getElementById("profileForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (this.checkValidity()) {
+                document.getElementById("formResult").textContent =
+                    "Form submitted: " + document.getElementById("name").value + ", " +
+                    document.getElementById("email").value;
+            }
+        });
+
+        function getConcatenation(nums) {
+            return nums.concat(nums);
+        }
+
+        function runArrayDemo() {
+            const nums = document.getElementById("numbers").value
+                .split(",")
+                .map((value) => Number(value.trim()))
+                .filter((value) => !Number.isNaN(value));
+            document.getElementById("arrayResult").textContent =
+                "[" + getConcatenation(nums).join(", ") + "]";
+        }
+
+        runArrayDemo();
+    </script>
+</body>
+</html>

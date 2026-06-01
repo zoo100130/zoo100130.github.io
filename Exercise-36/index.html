@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 36 - JavaScript Functions</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 36: Function Definitions, Parameters</h1>
+    
+    <h2>1. Function Declaration</h2>
+    <div class="demo">
+        <div class="code">// Named function
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Calling the function
+console.log(greet("John")); // "Hello, John!"
+
+// Function with multiple parameters
+function add(a, b) {
+    return a + b;
+}
+console.log(add(5, 3)); // 8</div>
+        <button onclick="funcDeclDemo()">Run Demo</button>
+        <p id="decl-result"></p>
+    </div>
+    
+    <h2>2. Function Expression</h2>
+    <div class="demo">
+        <div class="code">// Anonymous function expression
+const greet = function(name) {
+    return "Hello, " + name + "!";
+};
+
+// Named function expression
+const factorial = function fact(n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+};</div>
+        <button onclick="funcExprDemo()">Run Demo</button>
+        <p id="expr-result"></p>
+    </div>
+    
+    <h2>3. Arrow Functions</h2>
+    <div class="demo">
+        <div class="code">// Traditional function
+function sum(a, b) {
+    return a + b;
+}
+
+// Arrow function
+const sumArrow = (a, b) => a + b;
+
+// Arrow function with body
+const greetArrow = (name) => {
+    return "Hello, " + name + "!";
+};
+
+// Arrow function with one parameter
+const square = x => x * x;
+
+// Arrow functions don't have their own 'this'
+const obj = {
+    name: "John",
+    regular: function() { return this; },
+    arrow: () => this
+};</div>
+        <button onclick="arrowDemo()">Run Demo</button>
+        <p id="arrow-result"></p>
+    </div>
+    
+    <h2>4. Default Parameters</h2>
+    <div class="demo">
+        <div class="code">// Default parameters
+function greet(name = "Guest", greeting = "Hello") {
+    return greeting + ", " + name + "!";
+}
+
+console.log(greet()); // "Hello, Guest!"
+console.log(greet("John")); // "Hello, John!"
+console.log(greet("John", "Hi")); // "Hi, John!"</div>
+        <button onclick="defaultParamsDemo()">Run Demo</button>
+        <p id="default-result"></p>
+    </div>
+    
+    <h2>5. Rest Parameters</h2>
+    <div class="demo">
+        <div class="code">// Rest parameters
+function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(1, 2, 3)); // 6
+console.log(sum(1, 2, 3, 4, 5)); // 15
+
+// Combining rest and regular parameters
+function logInfo(title, ...details) {
+    console.log(title);
+    details.forEach(detail => console.log(detail));
+}</div>
+        <button onclick="restParamsDemo()">Run Demo</button>
+        <p id="rest-result"></p>
+    </div>
+    
+    <h2>6. Arguments Object</h2>
+    <div class="demo">
+        <div class="code">// Arguments object (not available in arrow functions)
+function showArgs() {
+    console.log(arguments.length);
+    for (let i = 0; i < arguments.length; i++) {
+        console.log(arguments[i]);
+    }
+}
+
+showArgs(1, 2, 3); // logs 1, 2, 3</div>
+        <button onclick="argumentsDemo()">Run Demo</button>
+        <p id="args-result"></p>
+    </div>
+    
+    <script>
+        function funcDeclDemo() {
+            function greet(name) {
+                return "Hello, " + name + "!";
+            }
+            function add(a, b) {
+                return a + b;
+            }
+            document.getElementById("decl-result").innerHTML = 
+                greet("John") + "<br>" +
+                "add(5, 3) = " + add(5, 3);
+        }
+        
+        function funcExprDemo() {
+            const factorial = function fact(n) {
+                if (n <= 1) return 1;
+                return n * fact(n - 1);
+            };
+            document.getElementById("expr-result").innerHTML = 
+                "factorial(5) = " + factorial(5);
+        }
+        
+        function arrowDemo() {
+            const sumArrow = (a, b) => a + b;
+            const square = x => x * x;
+            document.getElementById("arrow-result").innerHTML = 
+                "sumArrow(3, 4) = " + sumArrow(3, 4) + "<br>" +
+                "square(5) = " + square(5);
+        }
+        
+        function defaultParamsDemo() {
+            function greet(name = "Guest", greeting = "Hello") {
+                return greeting + ", " + name + "!";
+            }
+            document.getElementById("default-result").innerHTML = 
+                greet() + "<br>" +
+                greet("John") + "<br>" +
+                greet("Jane", "Hi");
+        }
+        
+        function restParamsDemo() {
+            function sum(...numbers) {
+                return numbers.reduce((a, b) => a + b, 0);
+            }
+            document.getElementById("rest-result").innerHTML = 
+                "sum(1, 2, 3) = " + sum(1, 2, 3) + "<br>" +
+                "sum(1, 2, 3, 4, 5) = " + sum(1, 2, 3, 4, 5);
+        }
+        
+        function argumentsDemo() {
+            function showArgs() {
+                let result = "Arguments count: " + arguments.length + "<br>";
+                for (let i = 0; i < arguments.length; i++) {
+                    result += "arg[" + i + "] = " + arguments[i] + "<br>";
+                }
+                return result;
+            }
+            document.getElementById("args-result").innerHTML = showArgs(1, "hello", true);
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

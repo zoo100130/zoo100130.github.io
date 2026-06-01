@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 16 - CSS Colors, Backgrounds, Borders</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 16: CSS Colors, Backgrounds, Borders</h1>
+    
+    <h2>1. CSS Colors Demo</h2>
+    <div class="demo">
+        <h3 style="color: tomato;">Tomato Color (Name)</h3>
+        <h3 style="color: rgb(0, 128, 0);">Green Color (RGB)</h3>
+        <h3 style="color: #0000ff;">Blue Color (HEX)</h3>
+        <h3 style="color: rgba(255, 0, 0, 0.5);">Red with 50% Opacity (RGBA)</h3>
+    </div>
+    
+    <h2>2. CSS Backgrounds</h2>
+    <div class="demo" style="background-color: lightblue;">
+        <p>background-color: lightblue</p>
+    </div>
+    <div class="demo" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <p>background: linear-gradient()</p>
+    </div>
+    
+    <h2>3. CSS Borders</h2>
+    <div class="demo" style="border: 3px solid #3498db;">
+        <p>border: 3px solid blue</p>
+    </div>
+    <div class="demo" style="border: 5px double red;">
+        <p>border: 5px double red</p>
+    </div>
+    <div class="demo" style="border: 3px dashed green;">
+        <p>border: 3px dashed green</p>
+    </div>
+    <div class="demo" style="border: 3px dotted purple;">
+        <p>border: 3px dotted purple</p>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

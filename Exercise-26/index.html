@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 26 - CSS Grid</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        .grid-container { display: grid; background: #eee; padding: 10px; gap: 10px; }
+        .grid-item { background: #3498db; color: white; padding: 20px; text-align: center; }
+        
+        .grid-template-columns { grid-template-columns: auto auto auto; }
+        .grid-template-rows { grid-template-columns: auto auto auto; grid-template-rows: auto auto; }
+        .grid-gap { grid-template-columns: auto auto auto; grid-gap: 20px; }
+        
+        .grid-column { grid-template-columns: auto auto auto; }
+        .grid-column .grid-item:nth-child(1) { grid-column: 1 / 3; }
+        .grid-column .grid-item:nth-child(2) { grid-column: 3; }
+        .grid-column .grid-item:nth-child(3) { grid-column: 1; }
+        
+        .grid-row { grid-template-columns: auto auto auto; grid-template-rows: auto auto; }
+        .grid-row .grid-item:nth-child(1) { grid-row: 1 / 3; }
+        
+        .grid-area { grid-template-columns: auto auto auto auto; }
+        .grid-area .header { grid-column: 1 / 5; background: #2ecc71; }
+        .grid-area .menu { grid-column: 1; grid-row: 2 / 4; background: #e74c3c; }
+        .grid-area .content { grid-column: 2 / 5; background: #3498db; }
+        .grid-area .footer { grid-column: 2 / 5; background: #9b59b6; }
+        
+        .fr-units { grid-template-columns: 1fr 2fr 1fr; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 26: CSS Grid</h1>
+    
+    <h2>1. Basic Grid</h2>
+    <div class="demo grid-container grid-template-columns">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item">6</div>
+    </div>
+    
+    <h2>2. Grid Gap</h2>
+    <div class="demo grid-container grid-gap">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+    </div>
+    
+    <h2>3. Grid Column</h2>
+    <div class="demo grid-container grid-column">
+        <div class="grid-item">1 (spans 2 columns)</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+    </div>
+    
+    <h2>4. Grid Row</h2>
+    <div class="demo grid-container grid-row">
+        <div class="grid-item">1 (spans 2 rows)</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+    </div>
+    
+    <h2>5. Grid Layout</h2>
+    <div class="demo grid-container grid-area">
+        <div class="grid-item header">Header</div>
+        <div class="grid-item menu">Menu</div>
+        <div class="grid-item content">Content</div>
+        <div class="grid-item footer">Footer</div>
+    </div>
+    
+    <h2>6. fr Units</h2>
+    <div class="demo grid-container fr-units">
+        <div class="grid-item">1fr</div>
+        <div class="grid-item">2fr</div>
+        <div class="grid-item">1fr</div>
+    </div>
+    
+    <h2>7. Grid Properties</h2>
+    <div class="demo">
+        <ul>
+            <li><strong>grid-template-columns</strong> - Define columns</li>
+            <li><strong>grid-template-rows</strong> - Define rows</li>
+            <li><strong>gap</strong> - Space between items</li>
+            <li><strong>justify-items</strong> - Align horizontally</li>
+            <li><strong>align-items</strong> - Align vertically</li>
+            <li><strong>grid-column</strong> - Span columns</li>
+            <li><strong>grid-row</strong> - Span rows</li>
+        </ul>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 08 - HTML Blocks, Classes, Id</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        .highlight { background: yellow; }
+        .center { text-align: center; }
+        .large { font-size: 20px; }
+        .city { background: #3498db; color: white; padding: 10px; margin: 5px; }
+        .note { font-style: italic; color: #666; }
+        #myHeader { background: #2ecc71; color: white; padding: 20px; text-align: center; }
+        #myFooter { background: #333; color: white; padding: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 08: HTML Blocks, Classes, Id</h1>
+    
+    <h2>1. Block-level Elements</h2>
+    <div class="demo">
+        <p style="border: 1px solid red;">This is a block-level paragraph (&lt;p&gt;)</p>
+        <div style="border: 1px solid blue;">This is a block-level div (&lt;div&gt;)</div>
+        <h3 style="border: 1px solid green;">This is a block-level heading (&lt;h1&gt;-&lt;h6&gt;)</h3>
+        <ul style="border: 1px solid orange;"><li>Block-level list (&lt;ul&gt;)</li></ul>
+    </div>
+    
+    <h2>2. Inline Elements</h2>
+    <div class="demo">
+        <span style="border: 1px solid red;">Inline span</span>
+        <a href="#" style="border: 1px solid blue;">Inline link</a>
+        <strong style="border: 1px solid green;">Inline strong</strong>
+        <em style="border: 1px solid orange;">Inline emphasis</em>
+    </div>
+    
+    <h2>3. The div Element</h2>
+    <div class="demo">
+        <div style="background: #f0f0f0; padding: 10px;">
+            <h3>Section 1</h3>
+            <p>This is content in a div container.</p>
+        </div>
+        <div style="background: #e0e0e0; padding: 10px;">
+            <h3>Section 2</h3>
+            <p>Divs are often used as containers for other HTML elements.</p>
+        </div>
+    </div>
+    
+    <h2>4. The span Element</h2>
+    <div class="demo">
+        <p>My mother has <span style="color: blue; font-weight: bold;">blue</span> eyes.</p>
+        <p>My father has <span style="color: green; font-weight: bold;">green</span> eyes.</p>
+    </div>
+    
+    <h2>5. HTML Classes</h2>
+    <div class="demo">
+        <h3 class="city">London</h3>
+        <p class="city">London is the capital of England.</p>
+        
+        <h3 class="note">This is a note</h3>
+        <p class="note">Important information here.</p>
+        
+        <p class="highlight center large">Multiple classes applied</p>
+    </div>
+    
+    <h2>6. HTML id Attribute</h2>
+    <div class="demo">
+        <h3 id="myHeader">Header with id</h3>
+        <p>The id attribute uniquely identifies an HTML element.</p>
+    </div>
+    
+    <h2>7. Difference between Class and id</h2>
+    <div class="demo">
+        <ul>
+            <li><strong>Class:</strong> Can be used on multiple elements</li>
+            <li><strong>id:</strong> Must be unique on the page</li>
+            <li><strong>Class:</strong> Use .classname in CSS</li>
+            <li><strong>id:</strong> Use #idname in CSS</li>
+        </ul>
+    </div>
+    
+    <footer id="myFooter">
+        <p>Footer section</p>
+    </footer>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

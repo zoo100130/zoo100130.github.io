@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 10 - HTML Computercode & Semantics</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        code { background: #f4f4f4; padding: 2px 5px; font-family: monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; overflow-x: auto; border-radius: 5px; }
+        kbd { background: #eee; padding: 2px 5px; border: 1px solid #ccc; border-radius: 3px; }
+        samp { background: #f4f4f4; padding: 2px 5px; font-family: monospace; }
+        var { font-style: italic; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 10: HTML Computercode & Semantics</h1>
+    
+    <h2>1. Code Element</h2>
+    <div class="demo">
+        <p>HTML: <code>&lt;div&gt;</code> is a container</p>
+        <p>CSS: <code>color: red;</code></p>
+        <p>JS: <code>console.log("Hello")</code></p>
+    </div>
+    
+    <h2>2. Pre Element</h2>
+    <div class="demo">
+        <pre>
+function hello() {
+    console.log("Hello World!");
+    return true;
+}
+        </pre>
+    </div>
+    
+    <h2>3. Keyboard Input (kbd)</h2>
+    <div class="demo">
+        <p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy</p>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste</p>
+    </div>
+    
+    <h2>4. Program Output (samp)</h2>
+    <div class="demo">
+        <p>Error message:</p>
+        <samp>File not found. Press any key to continue...</samp>
+    </div>
+    
+    <h2>5. Variables (var)</h2>
+    <div class="demo">
+        <p>The equation <var>E</var> = <var>m</var> * <var>c</var><sup>2</sup> represents energy.</p>
+        <p>In programming: <var>x</var> = 5</p>
+    </div>
+    
+    <h2>6. Semantic Elements</h2>
+    <div class="demo">
+        <header>
+            <h3>Header - Top of page</h3>
+        </header>
+        <nav>
+            <a href="#">Home</a> | <a href="#">About</a>
+        </nav>
+        <section>
+            <h3>Section - Main content</h3>
+            <p>Content goes here...</p>
+        </section>
+        <article>
+            <h3>Article - Independent content</h3>
+            <p>Like a blog post or news article...</p>
+        </article>
+        <aside>
+            <h3>Aside - Sidebar</h3>
+            <p>Related content...</p>
+        </aside>
+        <footer>
+            <h3>Footer - Bottom of page</h3>
+            <p>&copy; 2024</p>
+        </footer>
+    </div>
+    
+    <h2>7. More Semantics</h2>
+    <div class="demo">
+        <figure>
+            <img src="https://via.placeholder.com/200x100" alt="Sample">
+            <figcaption>Fig.1 - Sample caption</figcaption>
+        </figure>
+        
+        <details>
+            <summary>Click to expand</summary>
+            <p>This is hidden content that appears when clicked.</p>
+        </details>
+        
+        <mark>Marked text</mark> for highlighting.<br>
+        <time datetime="2024-01-15">January 15, 2024</time>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

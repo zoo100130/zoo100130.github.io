@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網頁程式設計 Web Programming - 林修毅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        .exercise-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .exercise-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+        }
+        .week-label {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            display: inline-block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 網頁程式設計 Web Programming</h1>
+        <p class="subtitle">林修毅 練習作品集 | NCU eClass</p>
+        
+        <!-- HTML 練習 -->
+        <div class="section">
+            <h2>📝 HTML 練習 (Exercise 03-14)</h2>
+            <div class="exercise-grid">
+                <a class="exercise-link" href="Exercise-03/index.html">Exercise 03</a>
+                <a class="exercise-link" href="Exercise-04/index.html">Exercise 04</a>
+                <a class="exercise-link" href="Exercise-05/index.html">Exercise 05</a>
+                <a class="exercise-link" href="Exercise-06/index.html">Exercise 06</a>
+                <a class="exercise-link" href="Exercise-07/index.html">Exercise 07</a>
+                <a class="exercise-link" href="Exercise-08/index.html">Exercise 08</a>
+                <a class="exercise-link" href="Exercise-09/index.html">Exercise 09</a>
+                <a class="exercise-link" href="Exercise-10/index.html">Exercise 10</a>
+                <a class="exercise-link" href="Exercise-11/index.html">Exercise 11</a>
+                <a class="exercise-link" href="Exercise-12/index.html">Exercise 12</a>
+                <a class="exercise-link" href="Exercise-13/index.html">Exercise 13</a>
+                <a class="exercise-link" href="Exercise-14/index.html">Exercise 14</a>
+            </div>
+        </div>
+        
+        <!-- CSS 練習 -->
+        <div class="section">
+            <h2>🎨 CSS 練習 (Exercise 15-29)</h2>
+            <div class="exercise-grid">
+                <a class="exercise-link" href="Exercise-15/index.html">Exercise 15</a>
+                <a class="exercise-link" href="Exercise-16/index.html">Exercise 16</a>
+                <a class="exercise-link" href="Exercise-17/index.html">Exercise 17</a>
+                <a class="exercise-link" href="Exercise-18/index.html">Exercise 18</a>
+                <a class="exercise-link" href="Exercise-19/index.html">Exercise 19</a>
+                <a class="exercise-link" href="Exercise-20/index.html">Exercise 20</a>
+                <a class="exercise-link" href="Exercise-21/index.html">Exercise 21</a>
+                <a class="exercise-link" href="Exercise-22/index.html">Exercise 22</a>
+                <a class="exercise-link" href="Exercise-23/index.html">Exercise 23</a>
+                <a class="exercise-link" href="Exercise-24/index.html">Exercise 24</a>
+                <a class="exercise-link" href="Exercise-25/index.html">Exercise 25</a>
+                <a class="exercise-link" href="Exercise-26/index.html">Exercise 26</a>
+                <a class="exercise-link" href="Exercise-27/index.html">Exercise 27</a>
+                <a class="exercise-link" href="Exercise-28/index.html">Exercise 28</a>
+                <a class="exercise-link" href="Exercise-29/index.html">Exercise 29</a>
+            </div>
+        </div>
+        
+        <!-- JavaScript 練習 -->
+        <div class="section">
+            <h2>⚡ JavaScript 練習 (Exercise 30-38)</h2>
+            <div class="exercise-grid">
+                <a class="exercise-link" href="Exercise-30/index.html">Exercise 30</a>
+                <a class="exercise-link" href="Exercise-31/index.html">Exercise 31</a>
+                <a class="exercise-link" href="Exercise-32/index.html">Exercise 32</a>
+                <a class="exercise-link" href="Exercise-33/index.html">Exercise 33</a>
+                <a class="exercise-link" href="Exercise-34/index.html">Exercise 34</a>
+                <a class="exercise-link" href="Exercise-35/index.html">Exercise 35</a>
+                <a class="exercise-link" href="Exercise-36/index.html">Exercise 36</a>
+                <a class="exercise-link" href="Exercise-37/index.html">Exercise 37</a>
+                <a class="exercise-link" href="Exercise-38/index.html">Exercise 38</a>
+            </div>
+        </div>
+        
+        <p style="text-align:center; color:white; margin-top:30px;">
+            GitHub: <a href="https://github.com/zoo100130/web-programming-homework" style="color:#ffd700;">@zoo100130</a>
+        </p>
+    </div>
+</body>
+</html>

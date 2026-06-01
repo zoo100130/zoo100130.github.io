@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 19 - CSS Icons, Links, Lists</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 19: CSS Icons, Links, Lists</h1>
+    
+    <h2>1. CSS Icons (Font Awesome)</h2>
+    <div class="demo">
+        <i class="fas fa-home" style="font-size: 30px;"></i> Home
+        <i class="fas fa-search" style="font-size: 30px;"></i> Search
+        <i class="fas fa-envelope" style="font-size: 30px;"></i> Email
+        <i class="fas fa-user" style="font-size: 30px;"></i> User
+        <i class="fas fa-cog" style="font-size: 30px;"></i> Settings
+    </div>
+    
+    <h2>2. CSS Links</h2>
+    <div class="demo">
+        <a href="#" style="text-decoration: none;">Link without underline</a><br><br>
+        <a href="#" style="text-decoration: underline;">Link with underline</a><br><br>
+        <a href="#" style="color: green;">Green link</a><br><br>
+        <a href="#" style="font-size: 20px;">Large link</a>
+    </div>
+    
+    <h2>3. Link States</h2>
+    <div class="demo">
+        <style>
+            .link-demo:link { color: blue; }
+            .link-demo:visited { color: purple; }
+            .link-demo:hover { color: red; font-size: 120%; }
+            .link-demo:active { color: yellow; }
+        </style>
+        <p>Hover over this link to see the effect:</p>
+        <a href="#" class="link-demo">Link with hover effect</a>
+    </div>
+    
+    <h2>4. CSS Lists</h2>
+    <h3>ul - disc</h3>
+    <ul style="list-style-type: disc;">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    
+    <h3>ul - circle</h3>
+    <ul style="list-style-type: circle;">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    
+    <h3>ul - square</h3>
+    <ul style="list-style-type: square;">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    
+    <h3>ol - decimal</h3>
+    <ol style="list-style-type: decimal;">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ol>
+    
+    <h3>ol - lower-alpha</h3>
+    <ol style="list-style-type: lower-alpha;">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ol>
+    
+    <h3>Custom list style</h3>
+    <ul style="list-style-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><polygon points=%220,10 5,0 10,10%22 fill=%22%233498db%22/></svg>');">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    
+    <h2>5. Horizontal List</h2>
+    <ul style="list-style-type: none; padding: 0; margin: 0; overflow: hidden; background: #333;">
+        <li style="float: left; padding: 10px 20px; color: white;">Home</li>
+        <li style="float: left; padding: 10px 20px; color: white;">About</li>
+        <li style="float: left; padding: 10px 20px; color: white;">Services</li>
+        <li style="float: left; padding: 10px 20px; color: white;">Contact</li>
+    </ul>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 29 - CSS Animations, Tooltips, Image Sprites</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .fade-in { animation: fadeIn 2s; }
+        .bounce { animation: bounce 1s infinite; width: 100px; height: 100px; background: #3498db; margin: 10px; }
+        .spin { animation: spin 2s linear infinite; width: 50px; height: 50px; background: #e74c3c; border-radius: 50%; margin: 10px; }
+        .pulse { animation: pulse 0.5s infinite; background: #2ecc71; padding: 20px; color: white; margin: 10px; }
+        
+        /* Tooltip */
+        .tooltip { position: relative; display: inline-block; border-bottom: 1px dotted black; padding: 10px; }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+        
+        .tooltip-bottom .tooltiptext { top: 125%; bottom: auto; }
+        .tooltip-left .tooltiptext { top: 50%; right: 125%; bottom: auto; transform: translateY(-50%); }
+        
+        /* Image Sprite */
+        .nav-sprite {
+            list-style: none;
+            padding: 0;
+        }
+        .nav-sprite li {
+            float: left;
+            height: 44px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iNDQiPjxkaXYgZmlsbD0iIzM0OThkYiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ0IiB4PSIwIj48L2Rpdj48ZGl2IGZpbGw9IiMyZWNjNzEiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0NCIgeD0iNDgiPjwvZGl2PjxkaXYgZmlsbD0iI2U3NGMyYyIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ0IiB4PSI5NiI+PC9kaXY+PC9zdmc+') no-repeat;
+            width: 48px;
+        }
+        .nav-sprite li a {
+            display: block;
+            width: 48px;
+            height: 44px;
+        }
+        .nav-sprite li:hover {
+            background-position: 0 -44px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 29: Animations, Tooltips, Image Sprites</h1>
+    
+    <h2>1. Fade In Animation</h2>
+    <div class="demo">
+        <div class="fade-in" style="background: #3498db; color: white; padding: 20px;">
+            This text fades in when page loads
+        </div>
+    </div>
+    
+    <h2>2. Bounce Animation</h2>
+    <div class="demo">
+        <div class="bounce"></div>
+    </div>
+    
+    <h2>3. Spin Animation</h2>
+    <div class="demo">
+        <div class="spin"></div>
+    </div>
+    
+    <h2>4. Pulse Animation</h2>
+    <div class="demo">
+        <div class="pulse">Pulsing Element</div>
+    </div>
+    
+    <h2>5. CSS Tooltip</h2>
+    <div class="demo">
+        <p>Hover over the text below:</p>
+        <div class="tooltip">
+            Hover over me
+            <span class="tooltiptext">Tooltip text</span>
+        </div>
+        <br><br>
+        <div class="tooltip tooltip-bottom">
+            Tooltip below
+            <span class="tooltiptext">Tooltip text</span>
+        </div>
+    </div>
+    
+    <h2>6. Animation Properties</h2>
+    <div class="demo">
+        <style>
+            @keyframes custom {
+                0% { background: red; left: 0; }
+                50% { background: blue; left: 200px; }
+                100% { background: green; left: 0; }
+            }
+            .custom-animation {
+                position: relative;
+                animation: custom 3s infinite;
+                animation-delay: 1s;
+                animation-fill-mode: forwards;
+            }
+        </style>
+        <div class="custom-animation" style="width: 50px; height: 50px; background: red;">Custom</div>
+    </div>
+    
+    <h2>7. Image Sprites (Navigation)</h2>
+    <div class="demo">
+        <ul class="nav-sprite">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+        </ul>
+        <p><em>Image sprite with hover effect</em></p>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 15 - CSS Introduction</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .example { background: #f9f9f9; padding: 15px; margin: 10px 0; border-left: 4px solid #3498db; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        code { background: #ecf0f1; padding: 2px 5px; border-radius: 3px; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        
+        /* CSS Syntax Example */
+        .selector-demo { color: blue; font-size: 20px; }
+        
+        /* Internal CSS */
+        .internal-style { background-color: yellow; color: red; padding: 10px; }
+        
+        /* External CSS demo */
+        .external-demo { font-family: 'Courier New', monospace; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 15: CSS Introduction, Syntax, Selectors, How to, Comments</h1>
+    
+    <h2>1. What is CSS?</h2>
+    <div class="demo">
+        <p><strong>CSS</strong> = Cascading Style Sheets</p>
+        <p>CSS describes how HTML elements are to be displayed on screen, paper, or in other media.</p>
+        <p>CSS saves a lot of work by controlling the layout of multiple web pages all at once.</p>
+    </div>
+    
+    <h2>2. CSS Syntax</h2>
+    <div class="example">
+        <pre>
+selector {
+    property: value;
+    property: value;
+}
+        </pre>
+    </div>
+    
+    <h2>3. CSS Selectors</h2>
+    
+    <h3>3.1 Element Selector</h3>
+    <div class="example">
+        <pre>
+p {
+    text-align: center;
+    color: red;
+}
+        </pre>
+    </div>
+    
+    <h3>3.2 ID Selector</h3>
+    <div class="example">
+        <pre>
+#para1 {
+    text-align: center;
+    color: red;
+}
+        </pre>
+    </div>
+    
+    <h3>3.3 Class Selector</h3>
+    <div class="example">
+        <pre>
+.center {
+    text-align: center;
+    color: red;
+}
+        </pre>
+    </div>
+    
+    <h3>3.4 Universal Selector</h3>
+    <div class="example">
+        <pre>
+* {
+    text-align: center;
+    color: blue;
+}
+        </pre>
+    </div>
+    
+    <h3>3.5 Grouping Selector</h3>
+    <div class="example">
+        <pre>
+h1, h2, p {
+    text-align: center;
+    color: red;
+}
+        </pre>
+    </div>
+    
+    <h2>4. How to Add CSS</h2>
+    
+    <h3>4.1 External CSS</h3>
+    <div class="example">
+        <pre>
+&lt;head&gt;
+    &lt;link rel="stylesheet" type="text/css" href="mystyle.css"&gt;
+&lt;/head&gt;
+        </pre>
+    </div>
+    
+    <h3>4.2 Internal CSS</h3>
+    <div class="example">
+        <pre>
+&lt;head&gt;
+    &lt;style&gt;
+        body { background-color: linen; }
+        h1 { color: maroon; margin-left: 40px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+        </pre>
+    </div>
+    
+    <h3>4.3 Inline CSS</h3>
+    <div class="example">
+        <pre>
+&lt;h1 style="color:blue;margin-left:30px;"&gt;This is a heading.&lt;/h1&gt;
+        </pre>
+    </div>
+    
+    <h2>5. CSS Comments</h2>
+    <div class="example">
+        <pre>
+/* This is a single-line comment */
+
+/* This is
+   a multi-line
+   comment */
+
+/* p { color: green; /* This is also a comment */ } */
+        </pre>
+    </div>
+    
+    <h2>6. Live Demo</h2>
+    <div class="demo" style="background: yellow; color: red; text-align: center; padding: 20px;">
+        <p>This paragraph is styled with <strong>Internal CSS</strong></p>
+        <p id="para1">This paragraph is styled with <strong>ID Selector</strong></p>
+        <p class="center">This paragraph is styled with <strong>Class Selector</strong></p>
+    </div>
+    
+    <h2>7. CSS Demo - All Selectors</h2>
+    <div class="demo">
+        <p id="demo1">ID Selector Demo</p>
+        <p class="demo2">Class Selector Demo</p>
+        <p class="demo2">Another Class Demo</p>
+        <div>Element Selector Demo (div)</div>
+    </div>
+    
+    <style>
+        #demo1 { color: purple; font-weight: bold; }
+        .demo2 { color: teal; background: #f0f0f0; padding: 5px; }
+    </style>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

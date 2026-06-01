@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 12 - HTML Input Types</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        input, select, textarea, button { padding: 10px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background: #3498db; color: white; border: none; cursor: pointer; }
+        label { display: inline-block; width: 150px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 12: HTML Input Types</h1>
+    
+    <h2>1. Text Input Types</h2>
+    <div class="demo">
+        <form>
+            <label>Text:</label><input type="text"><br>
+            <label>Password:</label><input type="password"><br>
+            <label>Email:</label><input type="email"><br>
+            <label>Tel:</label><input type="tel"><br>
+            <label>URL:</label><input type="url"><br>
+            <label>Search:</label><input type="search"><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>2. Number Input Types</h2>
+    <div class="demo">
+        <form>
+            <label>Number:</label><input type="number"><br>
+            <label>Number (1-10):</label><input type="number" min="1" max="10"><br>
+            <label>Number (step 5):</label><input type="number" min="0" max="100" step="5"><br>
+            <label>Range:</label><input type="range" min="0" max="100"><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>3. Date/Time Input Types</h2>
+    <div class="demo">
+        <form>
+            <label>Date:</label><input type="date"><br>
+            <label>Time:</label><input type="time"><br>
+            <label>DateTime Local:</label><input type="datetime-local"><br>
+            <label>Month:</label><input type="month"><br>
+            <label>Week:</label><input type="week"><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>4. Selection Input Types</h2>
+    <div class="demo">
+        <form>
+            <label>Color:</label><input type="color"><br>
+            <label>File:</label><input type="file"><br>
+            <label>Hidden:</label><input type="hidden" value="secret"><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <h2>5. Button Types</h2>
+    <div class="demo">
+        <input type="button" value="Input Button">
+        <input type="submit" value="Submit Input">
+        <input type="reset" value="Reset Input">
+        <button type="button">Button Element</button>
+        <button type="submit">Button Submit</button>
+        <button type="reset">Button Reset</button>
+    </div>
+    
+    <h2>6. Input Attributes</h2>
+    <div class="demo">
+        <form>
+            <label>Readonly:</label><input type="text" value="Cannot edit" readonly><br>
+            <label>Disabled:</label><input type="text" value="Disabled" disabled><br>
+            <label>Size:</label><input type="text" size="50"><br>
+            <label>Maxlength:</label><input type="text" maxlength="10"><br>
+            <label>Placeholder:</label><input type="text" placeholder="Enter text"><br>
+            <label>Required:</label><input type="text" required><br>
+            <label>Autofocus:</label><input type="text" autofocus><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

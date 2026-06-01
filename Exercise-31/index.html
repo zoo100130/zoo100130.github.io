@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 31 - JavaScript Scope, Hoisting, this</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 31: JS Scope, Hoisting, Strict Mode, this</h1>
+    
+    <h2>1. JavaScript Scope</h2>
+    <div class="demo">
+        <div class="code">// Global Scope
+let globalVar = "I am global";
+
+function myFunction() {
+    // Function Scope
+    let localVar = "I am local";
+    console.log(globalVar); // Accessible
+    console.log(localVar);  // Accessible
+}
+
+myFunction();
+console.log(globalVar); // Accessible
+// console.log(localVar); // Error! Not accessible</div>
+    </div>
+    
+    <h2>2. Block Scope (let & const)</h2>
+    <div class="demo">
+        <div class="code">{ 
+    let blockVar = "I am in a block";
+    const blockConst = "Same here";
+    var oldVar = "I escape blocks!";
+}
+console.log(oldVar); // "I escape blocks!"
+// console.log(blockVar); // Error!
+// console.log(blockConst); // Error!</div>
+    </div>
+    
+    <h2>3. Hoisting</h2>
+    <div class="demo">
+        <div class="code">// Hoisting with var (hoisted to undefined)
+console.log(hoistedVar); // undefined
+var hoistedVar = "I'm hoisted";
+
+// Hoisting with let (not hoisted - TDZ)
+try {
+    console.log(letVar); // ReferenceError
+} catch(e) {
+    console.log("Error: Cannot access before initialization");
+}
+let letVar = "I'm not hoisted like var";
+
+// Function hoisting
+hoistedFunc(); // "I'm hoisted!"
+function hoistedFunc() {
+    console.log("I'm hoisted!");
+}</div>
+    </div>
+    
+    <h2>4. Strict Mode</h2>
+    <div class="demo">
+        <button onclick="strictModeDemo()">Try Strict Mode</button>
+        <p id="strict-result"></p>
+        <div class="code">'use strict';
+// x = 3.14; // Error! Not declared
+let x = 3.14; // Correct
+
+// Cannot delete variables
+// delete x; // Error!
+
+// Cannot use reserved words as variables
+// let let = 5; // Error!</div>
+    </div>
+    
+    <h2>5. The 'this' Keyword</h2>
+    <div class="demo">
+        <div class="code">// 'this' in a method
+const person = {
+    name: "John",
+    greet: function() {
+        return "Hello, " + this.name;
+    }
+};
+console.log(person.greet()); // "Hello, John"
+
+// 'this' alone
+console.log(this); // Window object
+
+// 'this' in arrow function (inherits from parent)
+const arrowObj = {
+    name: "Arrow",
+    regular: function() {
+        return this; // This object
+    },
+    arrow: () => {
+        return this; // Window object
+    }
+};</div>
+    </div>
+    
+    <h2>6. Practical Demo</h2>
+    <div class="demo">
+        <button onclick="runDemos()">Run All Demos</button>
+        <p id="demo-result"></p>
+    </div>
+    
+    <script>
+        'use strict';
+        function strictModeDemo() {
+            let result = document.getElementById('strict-result');
+            try {
+                // This will fail in strict mode if x is not declared
+                let x = 3.14;
+                result.innerHTML = "Strict mode enabled. x = " + x;
+                result.style.color = "green";
+            } catch(e) {
+                result.innerHTML = "Error: " + e.message;
+                result.style.color = "red";
+            }
+        }
+        
+        function runDemos() {
+            let result = document.getElementById('demo-result');
+            result.innerHTML = "";
+            
+            // Scope demo
+            let globalVar = "Global";
+            function demoScope() {
+                let localVar = "Local";
+                result.innerHTML += "Global: " + globalVar + "<br>";
+                result.innerHTML += "Local: " + localVar + "<br>";
+            }
+            demoScope();
+            
+            // Hoisting demo
+            result.innerHTML += "Hoisted var: " + (typeof hoisted !== 'undefined' ? hoisted : 'undefined') + "<br>";
+            var hoisted = 10;
+            result.innerHTML += "After assignment: " + hoisted + "<br>";
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

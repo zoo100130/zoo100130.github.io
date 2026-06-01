@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 32 - JavaScript Let, Const, Debugging</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2980b9; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 32: JavaScript Let, Const, Debugging</h1>
+    
+    <h2>1. JavaScript let</h2>
+    <div class="demo">
+        <div class="code">// let has block scope
+{
+    let x = 10;
+    // x is only available here
+}
+// x is not available here
+
+// let can be reassigned
+let count = 0;
+count = count + 1; // OK
+
+// let cannot be redeclared in the same scope
+// let count = 5; // Error!</div>
+    </div>
+    
+    <h2>2. JavaScript const</h2>
+    <div class="demo">
+        <div class="code">// const cannot be reassigned
+const PI = 3.14159;
+// PI = 3.14; // Error!
+
+// const has block scope
+{
+    const NAME = "John";
+    // NAME is only available here
+}
+
+// const with arrays - array can be modified
+const cars = ["Saab", "Volvo", "BMW"];
+cars.push("Audi"); // OK - modifying array
+
+// const with objects - object properties can be modified
+const person = {name: "John", age: 30};
+person.age = 31; // OK - modifying property</div>
+    </div>
+    
+    <h2>3. let vs const vs var</h2>
+    <div class="demo">
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+            <tr style="background: #3498db; color: white;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Feature</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">var</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">let</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">const</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">Scope</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Function</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Block</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Block</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">Hoisting</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Yes (undefined)</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Yes (TDZ)</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Yes (TDZ)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">Reassign</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✓</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✓</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✗</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">Redeclare</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✓</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✗</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">✗</td>
+            </tr>
+        </table>
+    </div>
+    
+    <h2>4. Debugging</h2>
+    <div class="demo">
+        <div class="code">// console.log() for debugging
+let a = 5, b = 10;
+console.log("a =", a, "b =", b);
+console.log("a + b =", a + b);
+
+// Debugger keyword
+function buggyFunction() {
+    let x = 10;
+    debugger; // Pauses execution if dev tools is open
+    x = x + 5;
+    return x;
+}
+
+// try-catch for error handling
+try {
+    // Code that might throw an error
+    let result = riskyOperation();
+} catch (error) {
+    console.error("Error:", error.message);
+}</div>
+        <button onclick="debugDemo()">Run Debug Demo</button>
+        <p id="debug-result"></p>
+    </div>
+    
+    <h2>5. Practical Demo</h2>
+    <div class="demo">
+        <button onclick="letDemo()">let Demo</button>
+        <button onclick="constDemo()">const Demo</button>
+        <button onclick="scopeDemo()">Scope Demo</button>
+        <p id="demo-result"></p>
+    </div>
+    
+    <script>
+        function debugDemo() {
+            let result = document.getElementById('debug-result');
+            result.innerHTML = "Check the browser console (F12) for debug output<br>";
+            console.log("Debug message from button click");
+            console.log("Variable values: ", {a: 5, b: 10, sum: 15});
+        }
+        
+        function letDemo() {
+            let result = document.getElementById('demo-result');
+            {
+                let x = 10;
+                result.innerHTML = "Inside block: x = " + x;
+            }
+            result.innerHTML += "<br>Outside block: x is not accessible (check console for error)";
+        }
+        
+        function constDemo() {
+            let result = document.getElementById('demo-result');
+            const PI = 3.14159;
+            result.innerHTML = "PI = " + PI + "<br>";
+            
+            const fruits = ["Apple", "Banana"];
+            fruits.push("Orange"); // This works!
+            result.innerHTML += "Fruits array: " + fruits.join(", ");
+        }
+        
+        function scopeDemo() {
+            let result = document.getElementById('demo-result');
+            let output = "";
+            
+            if (true) {
+                let blockVar = "I'm in a block";
+                output += "Inside if: " + blockVar + "<br>";
+            }
+            output += "Outside if: blockVar is not accessible";
+            
+            result.innerHTML = output;
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

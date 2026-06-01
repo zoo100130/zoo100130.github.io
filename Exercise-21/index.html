@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 21 - CSS Overflow, Float, Inline-block, Align</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .box { width: 150px; height: 100px; padding: 10px; background: #3498db; color: white; margin: 5px; }
+        .overflow-box { width: 200px; height: 100px; border: 2px solid #333; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 21: CSS Overflow, Float, Inline-block, Align</h1>
+    
+    <h2>1. CSS Overflow</h2>
+    <h3>overflow: visible (default)</h3>
+    <div class="demo">
+        <div class="overflow-box" style="overflow: visible;">
+            This is a very long text that overflows the container. It will be visible outside the box boundaries. This is a very long text that overflows the container.
+        </div>
+    </div>
+    
+    <h3>overflow: hidden</h3>
+    <div class="demo">
+        <div class="overflow-box" style="overflow: hidden;">
+            This is a very long text that overflows the container. It will be hidden outside the box boundaries.
+        </div>
+    </div>
+    
+    <h3>overflow: scroll</h3>
+    <div class="demo">
+        <div class="overflow-box" style="overflow: scroll;">
+            This text will have scrollbars added when needed. Try resizing to see the effect.
+        </div>
+    </div>
+    
+    <h3>overflow: auto</h3>
+    <div class="demo">
+        <div class="overflow-box" style="overflow: auto;">
+            This text will have scrollbars only when needed.
+        </div>
+    </div>
+    
+    <h3>overflow-x and overflow-y</h3>
+    <div class="demo">
+        <div class="overflow-box" style="overflow-x: hidden; overflow-y: scroll;">
+            Horizontal overflow is hidden, vertical overflow shows scrollbar.
+        </div>
+    </div>
+    
+    <h2>2. CSS Float</h2>
+    <h3>float: left</h3>
+    <div class="demo" style="overflow: auto;">
+        <div class="box" style="float: left;">Float Left</div>
+        <p>This text wraps around the floated element. The float property is commonly used for wrapping text around images.</p>
+    </div>
+    
+    <h3>float: right</h3>
+    <div class="demo" style="overflow: auto;">
+        <div class="box" style="float: right;">Float Right</div>
+        <p>This text wraps around the floated element on the right side.</p>
+    </div>
+    
+    <h3>Clear floats</h3>
+    <div class="demo">
+        <div style="float: left; width: 30%; background: #3498db; color: white; padding: 20px;">Left Box</div>
+        <div style="float: left; width: 30%; background: #2ecc71; color: white; padding: 20px;">Middle Box</div>
+        <div style="float: left; width: 30%; background: #e74c3c; color: white; padding: 20px;">Right Box</div>
+        <div style="clear: both;"></div>
+        <p>This text appears after the floated elements because of clear: both;</p>
+    </div>
+    
+    <h2>3. CSS Inline-block</h2>
+    <div class="demo">
+        <div style="display: inline-block; width: 100px; background: #3498db; color: white; padding: 20px; text-align: center;">Box 1</div>
+        <div style="display: inline-block; width: 100px; background: #2ecc71; color: white; padding: 20px; text-align: center;">Box 2</div>
+        <div style="display: inline-block; width: 100px; background: #e74c3c; color: white; padding: 20px; text-align: center;">Box 3</div>
+    </div>
+    
+    <h2>4. CSS Text Align</h2>
+    <div class="demo">
+        <p style="text-align: left;">Text aligned left</p>
+        <p style="text-align: right;">Text aligned right</p>
+        <p style="text-align: center;">Text aligned center</p>
+        <p style="text-align: justify;">Justified text - This is a longer text that will be stretched to fill the entire width of the container. The text-align: justify property distributes the space between words evenly.</p>
+    </div>
+    
+    <h2>5. CSS Vertical Align</h2>
+    <div class="demo">
+        <span style="vertical-align: top; border: 1px solid #333; padding: 10px;">Top</span>
+        <span style="vertical-align: middle; border: 1px solid #333; padding: 10px;">Middle</span>
+        <span style="vertical-align: bottom; border: 1px solid #333; padding: 10px;">Bottom</span>
+        <span style="vertical-align: baseline; border: 1px solid #333; padding: 10px;">Baseline</span>
+    </div>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>

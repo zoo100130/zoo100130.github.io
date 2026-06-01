@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 38 - JavaScript JSON</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .demo { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre; overflow-x: auto; font-size: 0.9em; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        input, textarea { padding: 10px; margin: 5px; border: 1px solid #ddd; border-radius: 5px; width: 300px; }
+        textarea { height: 100px; font-family: monospace; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← 返回首頁</a>
+    
+    <h1>Exercise 38: JavaScript JSON, DataType, Parse, Stringify</h1>
+    
+    <h2>1. What is JSON?</h2>
+    <div class="demo">
+        <div class="code">// JSON: JavaScript Object Notation
+// Lightweight data interchange format
+// Language independent
+// Used for API responses and data storage
+
+// JSON is similar to JavaScript objects
+// but keys must be in double quotes</div>
+    </div>
+    
+    <h2>2. JSON Data Types</h2>
+    <div class="demo">
+        <div class="code">// String - "hello"
+{ "name": "John" }
+
+// Number - 25, 3.14
+{ "age": 25, "price": 3.14 }
+
+// Boolean - true/false
+{ "isStudent": true }
+
+// Null - null
+{ "middleName": null }
+
+// Array - [...]
+{ "fruits": ["apple", "banana", "orange"] }
+
+// Object - {...}
+{ "person": { "name": "John", "age": 30 } }
+
+// Not valid in JSON:
+// Functions, undefined, dates, symbols</div>
+    </div>
+    
+    <h2>3. JSON.parse()</h2>
+    <div class="demo">
+        <div class="code">// Parse JSON string to JavaScript object
+const jsonString = '{"name":"John","age":30,"city":"New York"}';
+const obj = JSON.parse(jsonString);
+
+console.log(obj.name); // "John"
+console.log(obj.age); // 30
+
+// With reviver function
+const jsonWithDate = '{"name":"John","birth":"1990-01-01"}';
+const objWithDate = JSON.parse(jsonWithDate, function(key, value) {
+    if (key === "birth") {
+        return new Date(value);
+    }
+    return value;
+});</div>
+        <button onclick="parseDemo()">Run Demo</button>
+        <p id="parse-result"></p>
+    </div>
+    
+    <h2>4. JSON.stringify()</h2>
+    <div class="demo">
+        <div class="code">// Convert JavaScript object to JSON string
+const person = {
+    name: "John",
+    age: 30,
+    isStudent: true,
+    courses: ["HTML", "CSS", "JS"]
+};
+
+const jsonString = JSON.stringify(person);
+console.log(jsonString);
+// '{"name":"John","age":30,"isStudent":true,"courses":["HTML","CSS","JS"]}'
+
+// With replacer
+const jsonFiltered = JSON.stringify(person, ["name", "age"]);
+// '{"name":"John","age":30}'
+
+// With spacing
+const jsonPretty = JSON.stringify(person, null, 4);
+// 4 spaces indentation</div>
+        <button onclick="stringifyDemo()">Run Demo</button>
+        <p id="stringify-result"></p>
+    </div>
+    
+    <h2>5. Practical Examples</h2>
+    <div class="demo">
+        <h3>5.1 Local Storage</h3>
+        <div class="code">// Save to localStorage
+const user = { name: "John", theme: "dark" };
+localStorage.setItem("user", JSON.stringify(user));
+
+// Read from localStorage
+const savedUser = JSON.parse(localStorage.getItem("user"));</div>
+        
+        <h3>5.2 API Response</h3>
+        <div class="code">// Simulating API response
+fetch("https://api.example.com/user")
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error(error));</div>
+        
+        <h3>5.3 Form Data</h3>
+        <div class="code">// Convert form to JSON
+const formData = {
+    username: document.getElementById("username").value,
+    email: document.getElementById("email").value
+};
+const jsonData = JSON.stringify(formData);</div>
+    </div>
+    
+    <h2>6. Try It Yourself</h2>
+    <div class="demo">
+        <h3>JSON Input</h3>
+        <textarea id="jsonInput">{"name":"John","age":30,"skills":["HTML","CSS","JavaScript"]}</textarea><br>
+        <button onclick="validateJSON()">Validate & Parse</button>
+        <button onclick="prettifyJSON()">Prettify</button>
+        <p id="jsonResult"></p>
+    </div>
+    
+    <script>
+        function parseDemo() {
+            const jsonString = '{"name":"John","age":30,"city":"New York"}';
+            const obj = JSON.parse(jsonString);
+            document.getElementById("parse-result").innerHTML = 
+                "name: " + obj.name + "<br>" +
+                "age: " + obj.age + "<br>" +
+                "city: " + obj.city;
+        }
+        
+        function stringifyDemo() {
+            const person = {
+                name: "John",
+                age: 30,
+                isStudent: true,
+                courses: ["HTML", "CSS", "JS"]
+            };
+            const jsonString = JSON.stringify(person);
+            const jsonFiltered = JSON.stringify(person, ["name", "age"]);
+            const jsonPretty = JSON.stringify(person, null, 2);
+            document.getElementById("stringify-result").innerHTML = 
+                "<strong>Full JSON:</strong><br><pre>" + jsonString + "</pre>" +
+                "<strong>Filtered (name, age):</strong><br><pre>" + jsonFiltered + "</pre>" +
+                "<strong>Pretty format:</strong><br><pre>" + jsonPretty + "</pre>";
+        }
+        
+        function validateJSON() {
+            const input = document.getElementById("jsonInput").value;
+            const result = document.getElementById("jsonResult");
+            try {
+                const parsed = JSON.parse(input);
+                result.innerHTML = "✓ Valid JSON<br><pre>" + JSON.stringify(parsed, null, 2) + "</pre>";
+                result.style.color = "green";
+            } catch (e) {
+                result.innerHTML = "✗ Invalid JSON: " + e.message;
+                result.style.color = "red";
+            }
+        }
+        
+        function prettifyJSON() {
+            const input = document.getElementById("jsonInput").value;
+            const result = document.getElementById("jsonResult");
+            try {
+                const parsed = JSON.parse(input);
+                result.innerHTML = "<pre>" + JSON.stringify(parsed, null, 2) + "</pre>";
+            } catch (e) {
+                result.innerHTML = "✗ Invalid JSON: " + e.message;
+                result.style.color = "red";
+            }
+        }
+    </script>
+    
+    <p><a href="https://github.com/zoo100130/web-programming-homework">View on GitHub</a></p>
+</body>
+</html>
